@@ -102,8 +102,6 @@ CONTEXT_MULTI_SUCURSAL.md
 PLAN_MULTI_SUCURSAL.md
 claudio.bat
 *.PDF
-# Added by code-review-graph
-.code-review-graph/
 
 .mcp.json
 .opencode.json
