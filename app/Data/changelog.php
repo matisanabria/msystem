@@ -15,6 +15,30 @@
  */
 return [
     [
+        'date'  => '2026-12-01',
+        'type'  => 'mejora',
+        'title' => 'El sistema recuerda la sucursal elegida',
+        'text'  => 'Si trabajás con más de una sucursal, la que elegís en una pantalla queda seleccionada al pasar a las demás, sin tener que elegirla de nuevo.',
+        'items' => [
+            'Vale para Ventas, Artículos, Recepciones, Gastos, Tickets de servicio, Salidas de inventario y Asistencias.',
+            'Al crear un registro nuevo, la sucursal ya aparece elegida.',
+            'Si elegís "Todas" en un listado, eso no se recuerda: las otras pantallas siguen con la última sucursal concreta.',
+            'La Consulta de stock no cambia la sucursal activa, para que mirar el stock de otra sucursal no cambie dónde estás vendiendo.',
+            'Si ya hay productos en el carrito, la sucursal de la venta no cambia sola.',
+            'Se olvida al cerrar sesión. Los Reportes no lo usan.',
+        ],
+    ],
+    [
+        'date'  => '2026-12-01',
+        'type'  => 'nuevo',
+        'title' => 'Aviso al iniciar sesión cuando el sistema se actualiza',
+        'text'  => 'Cuando se agrega un cambio nuevo al Changelog, los usuarios con permiso ven un aviso "El sistema fue actualizado" con un enlace para ver qué cambió.',
+        'items' => [
+            'El aviso aparece una sola vez por cada cambio nuevo y se cierra solo a los 15 segundos o con la ✕.',
+            'Solo lo ven los usuarios que tienen permiso para ver el Changelog.',
+        ],
+    ],
+    [
         'date'  => '2026-11-19',
         'type'  => 'mejora',
         'title' => 'Actualización del motor de programación del servidor',
