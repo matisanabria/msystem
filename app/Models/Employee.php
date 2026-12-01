@@ -35,6 +35,29 @@ class Employee extends Person
     }
 
     /**
+     * Returns how many changelog entries are new for this employee (0 if none) and marks them as seen.
+     * New employees (NULL) are baselined silently so they are not toasted the whole history.
+     */
+    public function consume_unseen_changelog(int $person_id): int
+    {
+        $total = count(include APPPATH . 'Data/changelog.php');
+        $row   = $this->db->table('employees')->select('changelog_seen')->where('person_id', $person_id)->get()->getRow();
+
+        if ($row === null) {
+            return 0;
+        }
+
+        $seen = $row->changelog_seen;
+        if ($seen !== null && (int) $seen >= $total) {
+            return 0;
+        }
+
+        $this->db->table('employees')->where('person_id', $person_id)->update(['changelog_seen' => $total]);
+
+        return $seen === null ? 0 : $total - (int) $seen;
+    }
+
+    /**
      * Determines if a given person_id is an employee
      */
     public function exists(int $person_id): bool

@@ -290,6 +290,26 @@ if ($current_module !== '' && $current_module !== 'home') {
 <?php
 $_emp_model  = model(\App\Models\Employee::class);
 $_person_id  = session()->get('person_id');
+$_new_changes = $_emp_model->has_grant('changelog', $_person_id)
+    ? $_emp_model->consume_unseen_changelog((int) $_person_id)
+    : 0;
+if ($_new_changes > 0):
+?>
+<div id="changelog_toast" role="status" style="position:fixed; top:70px; right:20px; z-index:10001; width:340px; background:#2c7a4b; color:#fff; border-radius:4px; padding:12px 38px 12px 14px; box-shadow:0 2px 8px rgba(0,0,0,.3); font-size:13px;">
+    <span class="bi bi-arrow-repeat"></span>&nbsp;<strong><?= lang('Changelog.updated') ?></strong>
+    <div style="margin-top:4px;"><?= lang('Changelog.updated_desc') ?>
+        <a href="<?= base_url('changelog') ?>" style="color:#fff; text-decoration:underline; margin-left:6px;"><?= lang('Changelog.updated_link') ?></a>
+    </div>
+    <span id="changelog_toast_close" style="position:absolute; top:6px; right:12px; cursor:pointer; font-size:18px;">&times;</span>
+</div>
+<script>
+$(function() {
+    var $t = $('#changelog_toast');
+    $('#changelog_toast_close').on('click', function() { $t.fadeOut(200); });
+    setTimeout(function() { $t.fadeOut(400); }, 15000);
+});
+</script>
+<?php endif;
 if ($_emp_model->has_grant('discount_approvals', $_person_id)):
 ?>
 <div id="discount_toast_container" style="position:fixed; bottom:20px; right:20px; z-index:9999; width:340px;"></div>
