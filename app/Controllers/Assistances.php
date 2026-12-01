@@ -42,6 +42,7 @@ class Assistances extends Secure_Controller
         $data['table_headers']      = get_assistances_manage_table_headers();
         $data['stock_locations']    = $allowed_locations;
         $data['show_location_filter'] = count($allowed_locations) > 1;
+        $data['active_location']      = $this->stock_location->get_active_location_id('items') ?? 'all';
 
         echo view('assistances/manage', $data);
     }
@@ -56,6 +57,7 @@ class Assistances extends Secure_Controller
 
         $allowed_location_ids = array_keys($this->stock_location->get_allowed_locations('items'));
         $selected_location = $this->request->getGet('location_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: 'all';
+        $this->stock_location->remember_location($selected_location, 'items');
         if ($selected_location !== 'all' && in_array((int)$selected_location, $allowed_location_ids)) {
             $location_filter = [(int)$selected_location];
         } else {
@@ -126,7 +128,7 @@ class Assistances extends Secure_Controller
         // Location selector — get_allowed_locations() returns [id => name] directly
         $allowed_locations = $this->stock_location->get_allowed_locations('items');
         if ($assistance_id === NEW_ENTRY) {
-            $assistance_location_id = (int)array_key_first($allowed_locations);
+            $assistance_location_id = (int)($this->stock_location->get_active_location_id('items') ?? array_key_first($allowed_locations));
         } else {
             $assistance_location_id = (int)($assistance_info->location_id ?? array_key_first($allowed_locations));
         }

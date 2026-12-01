@@ -850,8 +850,15 @@ class Sale_lib
      */
     public function get_sale_location(): int
     {
+        // Follow the branch last picked elsewhere, but never switch under a cart that already has lines
+        $active = $this->stock_location->get_active_location_id('sales');
+        if ($active !== null && $active !== (int) $this->session->get('sales_location') && empty($this->get_cart())) {
+            $this->set_sale_location($active);
+        }
+
         if (!$this->session->get('sales_location')) {
-            $this->set_sale_location($this->stock_location->get_default_location_id('sales'));
+            // Default is not a user choice: set the session directly so it is not remembered as the active branch
+            $this->session->set('sales_location', $this->stock_location->get_default_location_id('sales'));
         }
 
         return $this->session->get('sales_location');
@@ -864,6 +871,7 @@ class Sale_lib
     public function set_sale_location(int $location): void
     {
         $this->session->set('sales_location', $location);
+        $this->stock_location->remember_location($location, 'sales');
     }
 
     /**

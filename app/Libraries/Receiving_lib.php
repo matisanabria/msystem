@@ -131,6 +131,12 @@ class Receiving_lib
      */
     public function get_stock_source(): int
     {
+        // Follow the branch last picked elsewhere, but never switch under a cart that already has lines
+        $active = $this->stock_location->get_active_location_id('receivings');
+        if ($active !== null && empty($this->get_cart())) {
+            $this->session->set('recv_stock_source', $active);
+        }
+
         if (!$this->session->get('recv_stock_source')) {
             $this->set_stock_source($this->stock_location->get_default_location_id('receivings'));
         }

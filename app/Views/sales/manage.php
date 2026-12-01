@@ -494,7 +494,7 @@
         <?php if (!empty($show_location_filter) && !empty($stock_locations)): ?>
             <div class="filter-group">
                 <label for="location_id_filter"><?= lang('Sales.manage_filter_location') ?></label>
-                <?= form_dropdown('location_id_filter', ['all' => lang('Reports.all')] + $stock_locations, 'all', ['id' => 'location_id_filter', 'class' => 'form-select form-select-sm']) ?>
+                <?= form_dropdown('location_id_filter', ['all' => lang('Reports.all')] + $stock_locations, $active_location ?? 'all', ['id' => 'location_id_filter', 'class' => 'form-select form-select-sm']) ?>
             </div>
         <?php endif; ?>
     </div>

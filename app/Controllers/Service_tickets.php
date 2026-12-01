@@ -38,6 +38,7 @@ class Service_tickets extends Secure_Controller
         $allowed = $this->stock_location->get_allowed_locations('service_tickets');
         $data['stock_locations'] = $allowed;
         $data['show_location_filter'] = count($allowed) > 1;
+        $data['active_location']      = $this->stock_location->get_active_location_id('service_tickets') ?? 'all';
 
         echo view('service_tickets/manage', $data);
     }
@@ -56,6 +57,7 @@ class Service_tickets extends Secure_Controller
 
         $allowed_location_ids = array_keys($this->stock_location->get_allowed_locations('service_tickets'));
         $selected_location    = $this->request->getGet('location_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: 'all';
+        $this->stock_location->remember_location($selected_location, 'service_tickets');
 
         if ($selected_location !== 'all' && in_array((int)$selected_location, $allowed_location_ids)) {
             $location_ids = [(int)$selected_location];
@@ -125,7 +127,7 @@ class Service_tickets extends Secure_Controller
         $allowed = $this->stock_location->get_allowed_locations('service_tickets');
 
         if ($ticket_id === NEW_ENTRY) {
-            $ticket_location_id = (int)array_key_first($allowed);
+            $ticket_location_id = (int)($this->stock_location->get_active_location_id('service_tickets') ?? array_key_first($allowed));
         } else {
             $ticket_location_id = (int)($ticket_info->location_id ?? array_key_first($allowed));
         }

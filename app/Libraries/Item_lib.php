@@ -28,9 +28,14 @@ class Item_lib
      */
     public function get_item_location(): string
     {
+        $active = $this->stock_location->get_active_location_id('items');
+        if ($active !== null) {
+            $this->session->set('item_location', (string) $active);
+        }
+
         if (!$this->session->get('item_location')) {
-            $location_id = $this->stock_location->get_default_location_id();
-            $this->set_item_location($location_id);
+            // Default is not a user choice: set the session directly so it is not remembered as the active branch
+            $this->session->set('item_location', $this->stock_location->get_default_location_id());
         }
 
         return $this->session->get('item_location');
@@ -43,6 +48,7 @@ class Item_lib
     public function set_item_location(?string $location): void
     {
         $this->session->set('item_location', $location);
+        $this->stock_location->remember_location($location, 'items');
     }
 
     /**

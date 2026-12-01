@@ -349,7 +349,7 @@ class Items extends Secure_Controller
         $allowed_locations = $this->stock_location->get_allowed_locations('items');
 
         if ($item_id === NEW_ENTRY) {
-            $item_location_id = (int)array_key_first($allowed_locations);
+            $item_location_id = (int)($this->stock_location->get_active_location_id('items') ?? array_key_first($allowed_locations));
         } else {
             $item_location_id = (int)($item_info->location_id ?? array_key_first($allowed_locations));
             $loc_name = $allowed_locations[$item_location_id] ?? $this->stock_location->get_location_name($item_location_id);

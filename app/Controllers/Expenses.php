@@ -43,6 +43,7 @@ class Expenses extends Secure_Controller
         $allowed = $this->stock_location->get_allowed_locations('expenses');
         $data['stock_locations'] = $allowed;
         $data['show_location_filter'] = count($allowed) > 1;
+        $data['active_location']      = $this->stock_location->get_active_location_id('expenses') ?? 'all';
 
         echo view('expenses/manage', $data);
     }
@@ -75,6 +76,7 @@ class Expenses extends Secure_Controller
         // Location filter: restrict to user's allowed locations
         $allowed_location_ids = array_keys($this->stock_location->get_allowed_locations('expenses'));
         $selected_location    = $this->request->getGet('location_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: 'all';
+        $this->stock_location->remember_location($selected_location, 'expenses');
 
         if ($selected_location !== 'all' && in_array((int)$selected_location, $allowed_location_ids)) {
             $filters['location_ids'] = [(int)$selected_location];
@@ -136,7 +138,7 @@ class Expenses extends Secure_Controller
             $data['expenses_info']->date = date('Y-m-d H:i:s');
             $data['expenses_info']->employee_id = $this->employee->get_logged_in_employee_info()->person_id;
             if (!empty($allowed)) {
-                $data['expenses_info']->location_id = array_key_first($allowed);
+                $data['expenses_info']->location_id = $this->stock_location->get_active_location_id('expenses') ?? array_key_first($allowed);
             }
         }
 

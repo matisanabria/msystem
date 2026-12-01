@@ -128,6 +128,30 @@ class Stock_location extends Model
     }
 
     /**
+     * Branch the user last picked on any screen (session only). Null if none or no longer allowed for the module.
+     */
+    public function get_active_location_id(string $module_id = 'items'): ?int
+    {
+        $active = (int) $this->session->get('active_location');
+
+        return ($active > 0 && $this->is_allowed_location($active, $module_id)) ? $active : null;
+    }
+
+    /**
+     * Remembers a branch the user picked. Ignores empty, 'all' or branches the user cannot use in the module.
+     *
+     * @param int|string|null $location_id
+     */
+    public function remember_location($location_id, string $module_id = 'items'): void
+    {
+        $id = (int) $location_id;
+
+        if ($id > 0 && $this->is_allowed_location($id, $module_id)) {
+            $this->session->set('active_location', $id);
+        }
+    }
+
+    /**
      * @param string $module_id
      * @return int
      */

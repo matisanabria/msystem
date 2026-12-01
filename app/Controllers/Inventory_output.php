@@ -39,6 +39,7 @@ class Inventory_output extends Secure_Controller
         $allowed = $this->stock_location->get_allowed_locations('inventory_output');
         $data['stock_locations'] = $allowed;
         $data['show_location_filter'] = count($allowed) > 1;
+        $data['active_location']      = $this->stock_location->get_active_location_id('inventory_output') ?? 'all';
 
         echo view('inventory_output/manage', $data);
     }
@@ -60,6 +61,7 @@ class Inventory_output extends Secure_Controller
 
         $allowed_location_ids = array_keys($this->stock_location->get_allowed_locations('inventory_output'));
         $selected_location    = $this->request->getGet('location_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: 'all';
+        $this->stock_location->remember_location($selected_location, 'inventory_output');
 
         if ($selected_location !== 'all' && in_array((int)$selected_location, $allowed_location_ids)) {
             $filters['location_ids'] = [(int)$selected_location];
@@ -90,7 +92,7 @@ class Inventory_output extends Secure_Controller
         $allowed_locations = $this->stock_location->get_allowed_locations('inventory_output');
 
         if ($output_id === NEW_ENTRY) {
-            $output_location_id = (int)array_key_first($allowed_locations);
+            $output_location_id = (int)($this->stock_location->get_active_location_id('inventory_output') ?? array_key_first($allowed_locations));
         } else {
             $output_location_id = (int)($output_info->location_id ?? array_key_first($allowed_locations));
         }

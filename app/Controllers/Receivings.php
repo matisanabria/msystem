@@ -121,6 +121,7 @@ class Receivings extends Secure_Controller
             $this->receiving_lib->set_mode($mode);
         } elseif ($this->stock_location->is_allowed_location($stock_source, 'receivings')) {
             $this->receiving_lib->set_stock_source($stock_source);
+            $this->stock_location->remember_location($stock_source, 'receivings');
             $this->receiving_lib->set_stock_destination($stock_destination);
         }
 

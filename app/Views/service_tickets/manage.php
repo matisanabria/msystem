@@ -50,7 +50,7 @@ use App\Models\Employee;
             <span class="bi bi-trash">&nbsp;</span><?= lang('Common.delete') ?>
         </button>
         <?php if (!empty($show_location_filter) && !empty($stock_locations)): ?>
-            <?= form_dropdown('location_id_filter', ['all' => lang('Reports.all')] + $stock_locations, 'all', ['id' => 'location_id_filter', 'class' => 'form-select form-select-sm']) ?>
+            <?= form_dropdown('location_id_filter', ['all' => lang('Reports.all')] + $stock_locations, $active_location ?? 'all', ['id' => 'location_id_filter', 'class' => 'form-select form-select-sm']) ?>
         <?php endif; ?>
     </div>
 </div>

@@ -133,6 +133,7 @@ class Sales extends Secure_Controller
             $allowed = $this->stock_location->get_allowed_locations('sales');
             $data['stock_locations']      = $allowed;
             $data['show_location_filter'] = count($allowed) > 1;
+            $data['active_location']      = $this->stock_location->get_active_location_id('sales') ?? 'all';
 
             echo view('sales/manage', $data);
         }
@@ -163,6 +164,7 @@ class Sales extends Secure_Controller
 
         $allowed_location_ids = array_keys($this->stock_location->get_allowed_locations('sales'));
         $selected_location    = $this->request->getGet('location_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: 'all';
+        $this->stock_location->remember_location($selected_location, 'sales');
 
         if ($selected_location !== 'all' && in_array((int)$selected_location, $allowed_location_ids)) {
             $location_id_filter = (int)$selected_location;
