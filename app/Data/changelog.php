@@ -15,6 +15,17 @@
  */
 return [
     [
+        'date'  => '2026-12-03',
+        'type'  => 'mejora',
+        'title' => 'Servidor actualizado y funcionando',
+        'text'  => 'Terminamos de actualizar el servidor donde corre el sistema. Todo sigue funcionando igual, con las últimas correcciones de seguridad.',
+        'items' => [
+            'El sistema ahora corre con PHP 8.3.36, la versión con las correcciones de seguridad más recientes.',
+            'No hay cambios en la forma de usarlo: ventas, reportes y demás pantallas se manejan igual que antes.',
+            'Si notás algo raro en alguna pantalla, avisanos para revisarlo.',
+        ],
+    ],
+    [
         'date'  => '2026-12-01',
         'type'  => 'mejora',
         'title' => 'El sistema recuerda la sucursal elegida',
