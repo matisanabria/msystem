@@ -39,7 +39,7 @@ return [
         ],
     ],
     [
-        'date'  => '2026-11-19',
+        'date'  => '2026-11-28',
         'type'  => 'mejora',
         'title' => 'Actualización del motor de programación del servidor',
         'text'  => 'Se actualizó el programa base sobre el que corre el sistema (PHP) a una versión más nueva, que corrige fallas de seguridad y tiene soporte por más tiempo.',
