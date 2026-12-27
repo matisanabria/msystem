@@ -489,7 +489,16 @@ class Sales extends Secure_Controller
                 }
             } else {
                 $amount_tendered = parse_decimals($this->request->getPost('amount_tendered'));
-                $this->sale_lib->add_payment($payment_type, $amount_tendered);
+                $remaining = max(
+                    (float) $this->sale_lib->get_amount_due(),
+                    (float) $this->sale_lib->get_total(false) - (float) $this->sale_lib->get_payments_total()
+                );
+
+                if (!$this->sale_lib->is_return_mode() && round((float) $amount_tendered - $remaining, totals_decimals()) > 0) {
+                    $data['error'] = lang('Sales.amount_exceeds_due', [to_currency((string) round(max($remaining, 0), totals_decimals()))]);
+                } else {
+                    $this->sale_lib->add_payment($payment_type, $amount_tendered);
+                }
             }
         }
 
@@ -816,7 +825,8 @@ class Sales extends Secure_Controller
                     lang('Sales.cash') => [
                         'payment_type'   => lang('Sales.cash'),
                         'payment_amount' => 0,
-                        'cash_refund'    => $data['amount_change']
+                        'cash_refund'    => $data['amount_change'],
+                        'cash_adjustment' => CASH_ADJUSTMENT_FALSE
                     ]
                 ];
 

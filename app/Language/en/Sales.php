@@ -1,6 +1,7 @@
 <?php
 
 return [
+    "amount_exceeds_due"               => "The amount exceeds what is left to pay ({0}).",
     "customers_available_points"       => "Points Available",
     "rewards_package"                  => "Rewards",
     "rewards_remaining_balance"        => "Reward Points remaining value is ",

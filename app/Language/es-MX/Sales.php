@@ -1,6 +1,7 @@
 <?php
 
 return [
+    "amount_exceeds_due"               => "El monto supera lo que falta pagar ({0}).",
     "customers_available_points"       => "Puntos Disponibles",
     "rewards_package"                  => "Premios",
     "rewards_remaining_balance"        => "Puntos de recompensa sobrante son: ",

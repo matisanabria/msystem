@@ -1090,6 +1090,15 @@ helper('url');
             }
         });
 
+        let paymentSubmitted = false;
+        $('#add_payment_form').on('submit', function(e) {
+            if (paymentSubmitted) {
+                e.preventDefault();
+                return;
+            }
+            paymentSubmitted = true;
+        });
+
         $('#add_payment_button').click(function() {
             $('#add_payment_form').submit();
         });

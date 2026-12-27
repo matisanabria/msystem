@@ -561,10 +561,6 @@ class Sale extends Model
 
         $item_quantity = model(Item_quantity::class);
 
-        if ($sale_id != NEW_ENTRY) {
-            $this->clear_suspended_sale_detail($sale_id);
-        }
-
         if (count($items) == 0) {    // TODO: ===
             return -1;    // TODO: Replace -1 with a constant
         }
@@ -585,6 +581,10 @@ class Sale extends Model
 
         // Run these queries as a transaction, we want to make sure we do all or nothing
         $this->db->transStart();
+
+        if ($sale_id != NEW_ENTRY) {
+            $this->clear_suspended_sale_detail($sale_id);
+        }
 
         if ($sale_id == NEW_ENTRY) {
             $builder = $this->db->table('sales');
